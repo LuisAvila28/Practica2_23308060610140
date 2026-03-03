@@ -5,14 +5,12 @@ def main(page: ft.Page):
     page.padding = 30
     page.scroll = "auto"
 
-    # ---------- TÍTULO ----------
     titulo = ft.Text(
         value="Formulario de Registro de Eventos",
         size=28,
         weight=ft.FontWeight.BOLD
     )
 
-    # ---------- CONTROLES ----------
     nombre_evento = ft.TextField(
         label="Nombre del evento",
         hint_text="Ej: Congreso de Tecnología 2026"
@@ -63,7 +61,6 @@ def main(page: ft.Page):
         color=ft.Colors.BLUE
     )
 
-    # ---------- FUNCIÓN BOTÓN ----------
     def mostrar_resumen(e):
         if nombre_evento.value.strip() == "":
             mensaje_error.value = "⚠️ El nombre del evento no puede estar vacío."
@@ -71,15 +68,14 @@ def main(page: ft.Page):
         else:
             mensaje_error.value = ""
             resumen.value = (
-                f"📌 Nombre: {nombre_evento.value}\n"
-                f"📂 Tipo: {tipo_evento.value}\n"
-                f"🖥 Modalidad: {modalidad.value}\n"
-                f"📝 Requiere inscripción: {'Sí' if inscripcion.value else 'No'}\n"
-                f"⏳ Duración: {int(duracion.value)} horas"
+                f" Nombre: {nombre_evento.value}\n"
+                f" Tipo: {tipo_evento.value}\n"
+                f" Modalidad: {modalidad.value}\n"
+                f" Requiere inscripción: {'Sí' if inscripcion.value else 'No'}\n"
+                f" Duración: {int(duracion.value)} horas"
             )
         page.update()
 
-    # ---------- BOTÓN (VERSIÓN MODERNA FLET) ----------
     boton = ft.ElevatedButton(
         content=ft.Text("Mostrar resumen", color=ft.Colors.WHITE),
         on_click=mostrar_resumen,
@@ -88,7 +84,6 @@ def main(page: ft.Page):
         )
     )
 
-    # ---------- DISEÑO ----------
     page.add(
         ft.Column(
             [
